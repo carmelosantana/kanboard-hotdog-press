@@ -514,7 +514,7 @@
 }
 
 .hdp-dialog::backdrop {
-  background: color-mix(in srgb, var(--foreground, #1B1A17) 50%, transparent);
+  background: rgb(0 0 0 / 50%);
 }
 
 .hdp-dialog-actions {

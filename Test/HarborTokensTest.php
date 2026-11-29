@@ -36,6 +36,14 @@ class HarborTokensTest extends TestCase
         foreach (self::ART_PALETTE as $property => $colour) {
             $css = preg_replace('/([;{]\s*)'.preg_quote($property, '/').'\s*:\s*'.preg_quote($colour, '/').'\s*(?=;|})/', '$1', $css);
         }
+        $css = preg_replace(
+            '~\.hdp-dialog::backdrop\s*\{\s*background:\s*rgb\(0 0 0 / 50%\);\s*\}~',
+            '',
+            $css,
+            1,
+            $scrimCount,
+        );
+        $this->assertSame(1, $scrimCount, 'The scrim is dark in every theme');
 
         // Match the whole chain so an unknown outer property cannot hide behind a nested kit token.
         $outsideFallbacks = preg_replace_callback(
