@@ -1,5 +1,5 @@
-/* Hot Dog Press: loaded only on the plugin's pages (Controller/PluginPage.php). Kanboard/ShadcnTheme classes style
-   the chrome; the brand colours appear only in the empty state, the mark and the zine canvas. */
+/* Hot Dog Press: loaded only on the plugin's pages (Controller/PluginPage.php).
+   Kanboard classes and Harbor tokens style the chrome. */
 
 /* Self-hosted OFL fonts (PROVENANCE.md); the looks' font roles name these families (Assets/js/core/looks.js). */
 @font-face {
@@ -25,12 +25,16 @@
   --hdp-mustard: #E8B517;
   --hdp-ketchup: #C8322B;
   --hdp-kraft: #D9C4A0;
-  --hdp-copy: #FAF7F0;
-  --hdp-toner: #1B1A17;
+  --hdp-copy: var(--background, #FAF7F0);
+  --hdp-toner: var(--foreground, #1B1A17);
   --hdp-relish: #4E7D32;
 }
 
-/* Empty state: Toner on Kraft (never white on a brand tint). */
+.hotdogpress-icon {
+  vertical-align: -0.2em;
+  margin-right: 0.3em;
+}
+
 .hotdogpress-empty {
   display: flex;
   flex-direction: column;
@@ -39,8 +43,8 @@
   margin: 1rem 0;
   padding: 2rem 1rem;
   border-radius: 0.75rem;
-  background: var(--hdp-kraft);
-  color: var(--hdp-toner);
+  background: var(--card, var(--hdp-kraft, #D9C4A0));
+  color: var(--hdp-toner, currentColor);
   text-align: center;
 }
 
@@ -104,7 +108,7 @@
 
 /* ------------------------------------------------------------------ the editor (Assets/js/app)
    Mobile-first: one column, the toolbar and the page strip scroll sideways; wider screens get the Mustard panel
-   beside the page. Chrome uses Kanboard/ShadcnTheme buttons and inputs; brand colours stay on the canvas. */
+   beside the page. Chrome uses Kanboard buttons and inputs. */
 
 .hotdogpress-editor {
   min-height: 60vh;
@@ -159,21 +163,21 @@
 
 .hdp-tab[aria-selected="true"] {
   opacity: 1;
-  background: var(--hdp-mustard);
-  border-color: var(--hdp-mustard);
-  color: var(--hdp-toner);
+  background: var(--primary, var(--hdp-mustard, #E8B517));
+  border-color: var(--primary, var(--hdp-mustard, #E8B517));
+  color: var(--primary-foreground, #1B1A17);
   font-weight: 600;
 }
 
 .hdp-tool[aria-pressed="true"],
 .hdp-props .btn[aria-pressed="true"] {
-  outline: 2px solid var(--hdp-mustard);
+  outline: 2px solid var(--ring, var(--hdp-mustard, #E8B517));
   outline-offset: 1px;
   font-weight: 600;
 }
 
 .hdp-danger:not(:disabled) {
-  color: var(--hdp-ketchup);
+  color: var(--destructive-text, var(--hdp-ketchup, #C8322B));
 }
 
 .hdp-swatches {
@@ -184,22 +188,22 @@
 .hdp-swatch {
   width: 2rem;
   height: 2rem;
-  border: 1px solid rgba(27, 26, 23, 0.4);
+  border: 1px solid var(--border, #1B1A1766);
   border-radius: 50%;
   cursor: pointer;
 }
 
 .hdp-swatch[aria-pressed="true"] {
-  outline: 2px solid var(--hdp-ketchup);
+  outline: 2px solid var(--ring, var(--hdp-ketchup, #C8322B));
   outline-offset: 2px;
 }
 
 .hdp-sticker {
   flex: 0 0 auto;
   padding: 0.25rem;
-  border: 1px solid rgba(127, 127, 127, 0.4);
+  border: 1px solid var(--border, #7F7F7F66);
   border-radius: 0.5rem;
-  background: var(--hdp-copy);
+  background: var(--hdp-copy, Canvas);
   cursor: pointer;
 }
 
@@ -269,7 +273,7 @@
 
 .hdp-page-frame {
   position: relative;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-md, 0 1px 6px #00000040);
 }
 
 .hdp-page-canvas,
@@ -298,7 +302,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  border: 1px dashed var(--hdp-ketchup);
+  border: 1px dashed var(--ring, var(--hdp-ketchup, #C8322B));
   background: transparent;
   resize: none;
   overflow: hidden;
@@ -307,14 +311,14 @@
 
 .hdp-sheet-canvas {
   display: block;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-md, 0 1px 6px #00000040);
   cursor: pointer;
 }
 
 .hdp-spread {
   display: flex;
   justify-content: center;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-md, 0 1px 6px #00000040);
 }
 
 .hdp-booklet-page {
@@ -373,11 +377,11 @@
 }
 
 .hdp-note-error {
-  color: var(--hdp-ketchup);
+  color: var(--destructive-text, var(--hdp-ketchup, #C8322B));
 }
 
 .hdp-note-ok {
-  color: var(--hdp-relish);
+  color: var(--success, var(--hdp-relish, #4E7D32));
 }
 
 .hdp-strip-list {
@@ -401,11 +405,11 @@
 
 .hdp-thumb canvas {
   display: block;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-sm, 0 1px 3px #0000004D);
 }
 
 .hdp-thumb[aria-current="true"] {
-  border-color: var(--hdp-mustard);
+  border-color: var(--ring, var(--hdp-mustard, #E8B517));
 }
 
 .hdp-thumb.is-dragging,
@@ -414,7 +418,7 @@
 }
 
 .hdp-thumb.is-drop {
-  border-color: var(--hdp-ketchup);
+  border-color: var(--destructive, var(--hdp-ketchup, #C8322B));
 }
 
 .hdp-thumb-label {
@@ -435,7 +439,7 @@
 }
 
 .hdp-status[data-kind="error"] {
-  color: var(--hdp-ketchup);
+  color: var(--destructive-text, var(--hdp-ketchup, #C8322B));
   font-weight: 600;
 }
 
@@ -461,7 +465,7 @@
 .hdp-save-state[data-state="error"],
 .hdp-save-state[data-state="conflict"],
 .hdp-save-state[data-state="stopped"] {
-  color: var(--hdp-ketchup);
+  color: var(--destructive-text, var(--hdp-ketchup, #C8322B));
   font-weight: 600;
   opacity: 1;
 }
@@ -505,12 +509,12 @@
 
 .hdp-dialog {
   max-width: min(28rem, calc(100vw - 2rem));
-  border: 1px solid rgba(127, 127, 127, 0.5);
+  border: 1px solid var(--border, #7F7F7F80);
   border-radius: 0.5rem;
 }
 
 .hdp-dialog::backdrop {
-  background: rgba(27, 26, 23, 0.5);
+  background: color-mix(in srgb, var(--foreground, #1B1A17) 50%, transparent);
 }
 
 .hdp-dialog-actions {

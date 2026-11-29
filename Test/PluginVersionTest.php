@@ -27,7 +27,10 @@ class PluginVersionTest extends Base
         $this->assertSame('https://github.com/carmelosantana/kanboard-hotdog-press', $json['homepage']);
         $this->assertSame($json['homepage'], $plugin->getPluginHomepage());
         $this->assertSame([], $json['requires']);
-        $this->assertSame([], $json['recommends']);
+        $this->assertCount(1, $json['recommends']);
+        $this->assertSame('Harbor', $json['recommends'][0]['plugin']);
+        $this->assertSame('2.3.0', $json['recommends'][0]['min_version']);
+        $this->assertNotEmpty($json['recommends'][0]['reason']);
     }
 
     // Kills: a release with no changelog entry for its version, or a zip that ships the tests.

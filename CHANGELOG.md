@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- The editor and zine lists use Harbor 2.3.0 theme colours when available, with built-in fallbacks.
+
 ## 0.1.2 — 2026-11-26
 
 - **Ink saver** for the print PDF: white paper with no page backgrounds and dark ink, even from a dark look, for
