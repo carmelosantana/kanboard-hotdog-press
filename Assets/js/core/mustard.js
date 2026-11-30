@@ -1,16 +1,16 @@
 // Mustard (*.mustard.md): markdown for writing a zine. compileMustard turns it into the Dog (deterministic apart from
 // minted ids); exportMustard (mustard-export.js) writes a Dog back. Pure, no DOM. Format: hotdogpress-formats.md.
-import { newDog, validateDog, randomId, LAYOUT_NAMES, BY_VALUES, PAPER_IDS, MAX_DOG_BYTES } from './dog.js?v=0.1.2';
-import { LAYOUTS, place, budget, overflows, BULLET } from './layouts.js?v=0.1.2';
-import { safeArea } from './impose.js?v=0.1.2';
-import { DEFAULT_MARGIN_MM, MAX_MARGIN_MM } from './paper.js?v=0.1.2';
-import { readFrontMatter } from './frontmatter.js?v=0.1.2';
+import { newDog, validateDog, randomId, LAYOUT_NAMES, BY_VALUES, PAPER_IDS, MAX_DOG_BYTES } from './dog.js?v=0.2.0';
+import { LAYOUTS, place, budget, overflows, BULLET } from './layouts.js?v=0.2.0';
+import { safeArea } from './impose.js?v=0.2.0';
+import { DEFAULT_MARGIN_MM, MAX_MARGIN_MM } from './paper.js?v=0.2.0';
+import { readFrontMatter } from './frontmatter.js?v=0.2.0';
 import {
   MUSTARD_VERSION, emptyAttrs, parseAttrs, splitAttrs, parseImage, unescapeLine, inline, isPara, routeBlock,
-} from './mustard-syntax.js?v=0.1.2';
+} from './mustard-syntax.js?v=0.2.0';
 
-export { MUSTARD_VERSION } from './mustard-syntax.js?v=0.1.2';
-export { exportMustard } from './mustard-export.js?v=0.1.2';
+export { MUSTARD_VERSION } from './mustard-syntax.js?v=0.2.0';
+export { exportMustard } from './mustard-export.js?v=0.2.0';
 
 /** @typedef {{path: string, message: string, line?: number}} MustardProblem */
 

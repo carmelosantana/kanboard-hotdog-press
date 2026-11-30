@@ -1,5 +1,5 @@
 // The shape tool: drag out a rectangle or an ellipse (a tap drops one of the default size).
-import { addItem, shapeItem } from '../edit.js?v=0.1.2';
+import { addItem, shapeItem } from '../edit.js?v=0.2.0';
 
 const TAP_PX = 6;
 
