@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 0.2.0 — 2026-11-30
 
 - The editor and zine lists use Harbor 2.3.0 theme colours when available, with built-in fallbacks.
 
