@@ -1,9 +1,16 @@
 <?php
 
-use PHPUnit\Framework\TestCase;
+require_once 'tests/units/Base.php';
+require_once __DIR__.'/ZineHarness.php';
 
-class HarborTokensTest extends TestCase
+use KanboardTests\units\Base;
+
+class HarborTokensTest extends Base
 {
+    use ZineHarness;
+
+    private const MENU_ICON_STYLE = '~(<svg class="hotdogpress-icon" width="16"[^>]*?) style="vertical-align: -0\.2em; margin-right: 0\.3em"(?=[\s>])~';
+
     private const KIT_TOKENS = [
         '--background', '--border', '--card', '--destructive', '--destructive-text', '--foreground',
         '--primary', '--primary-foreground', '--ring', '--shadow-md', '--shadow-sm', '--success',
@@ -60,18 +67,31 @@ class HarborTokensTest extends TestCase
         $templates = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(__DIR__.'/../Template'));
         foreach ($templates as $file) {
             if ($file->getExtension() === 'php') {
+                $template = file_get_contents($file->getPathname());
+                if ($file->getPathname() === __DIR__.'/../Template/icon/bun.php') {
+                    // The 16 px icon renders on core routes where hotdogpress.css does not load.
+                    $template = preg_replace(self::MENU_ICON_STYLE, '$1', $template, 1);
+                }
                 $this->assertDoesNotMatchRegularExpression(
                     '~\sstyle\s*=\s*["\'](?!--[\w-]+:\s*<\?=)~i',
-                    file_get_contents($file->getPathname()),
+                    $template,
                     $file->getPathname(),
                 );
             }
         }
-        $this->assertMatchesRegularExpression(
-            '~\.hotdogpress-icon\s*\{[^}]*vertical-align:\s*-0\.2em;[^}]*margin-right:\s*0\.3em;[^}]*\}~s',
-            $this->css(),
-            'The bun icon keeps its alignment and spacing in the stylesheet',
-        );
+    }
+
+    public function testProjectMenuRendersBunIconWithSpacing(): void
+    {
+        $this->setUpZines();
+        try {
+            $this->loginAs('viewer');
+            $project = $this->container['projectModel']->getById($this->project);
+            $html = $this->container['helper']->hook->render('template:project:dropdown', ['project' => $project]);
+            $this->assertMatchesRegularExpression(self::MENU_ICON_STYLE, $html);
+        } finally {
+            $this->tearDownZines();
+        }
     }
 
     public function testPrivatePaletteAliasesKitTokens(): void

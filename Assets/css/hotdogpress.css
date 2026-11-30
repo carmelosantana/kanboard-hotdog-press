@@ -30,11 +30,6 @@
   --hdp-relish: #4E7D32;
 }
 
-.hotdogpress-icon {
-  vertical-align: -0.2em;
-  margin-right: 0.3em;
-}
-
 .hotdogpress-empty {
   display: flex;
   flex-direction: column;
