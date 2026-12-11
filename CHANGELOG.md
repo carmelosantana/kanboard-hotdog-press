@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — 2026-12-11
+
+- List My zines in Harbor's app launcher.
+- Styled the import file picker.
+
 ## 0.2.0 — 2026-11-30
 
 - The editor and zine lists use Harbor 2.3.0 theme colours when available, with built-in fallbacks.
