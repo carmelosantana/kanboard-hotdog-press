@@ -88,6 +88,25 @@
   font-weight: 600;
 }
 
+.hotdogpress-forms input[type="file"] {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.hotdogpress-forms input[type="file"]::file-selector-button {
+  min-height: 2rem;
+  margin-inline-end: 0.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border, #767676);
+  border-radius: 0.375rem;
+  background: var(--background, #fff);
+  color: var(--foreground, #222);
+  font: inherit;
+  cursor: pointer;
+}
+
 /* The editor root: full width, the app (Task 11) fills it. */
 .hotdogpress-loading {
   padding: 2rem 0;

@@ -8,7 +8,7 @@ use Kanboard\Core\Translator;
 class Plugin extends Base
 {
     /** plugin.json's version; also the ?v= on the editor's scripts and every import inside the app. */
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
 
     public function initialize(): void
     {
@@ -40,6 +40,14 @@ class Plugin extends Base
         $this->hook->on('template:project-header:view-switcher', ['template' => 'HotDogPress:project/menu_item']);
         $this->hook->on('template:project:sidebar', ['template' => 'HotDogPress:project/menu_item']);
         $this->hook->on('template:dashboard:sidebar', ['template' => 'HotDogPress:dashboard/sidebar']);
+        // Harbor's launcher and command palette list the zine shelf from this entry.
+        $this->hook->on('kit:apps', static fn (): array => [[
+            'id' => 'hotdogpress.mine',
+            'label' => t('My zines'),
+            'icon' => 'newspaper-o',
+            'route' => ['MyZinesController', 'index', 'plugin' => 'HotDogPress'],
+            'keywords' => ['zine', 'hot dog press', 'publish'],
+        ]]);
     }
 
     public function onStartup(): void
