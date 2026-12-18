@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-18
+
+- Fixed: the 0.3.0 release zip left out the editor's tools (`Assets/js/app/tools/`), so the zine editor did not
+  load. The shared release build now leaves out only root-level dev folders.
+
 ## 0.3.0 — 2026-12-11
 
 - List My zines in Harbor's app launcher.
