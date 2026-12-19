@@ -4,11 +4,12 @@ namespace Kanboard\Plugin\HotDogPress;
 use Kanboard\Core\Plugin\Base;
 use Kanboard\Core\Security\Role;
 use Kanboard\Core\Translator;
+use Kanboard\Plugin\HotDogPress\Model\McpZines;
 
 class Plugin extends Base
 {
     /** plugin.json's version; also the ?v= on the editor's scripts and every import inside the app. */
-    public const VERSION = '0.3.1';
+    public const VERSION = '0.4.0';
 
     public function initialize(): void
     {
@@ -53,6 +54,22 @@ class Plugin extends Base
     public function onStartup(): void
     {
         Translator::load($this->languageModel->getCurrentLanguage(), __DIR__.'/Locale');
+    }
+
+    /** The local handlers of mcp-tools.json; McpServer calls them after it has signed the caller in. */
+    public function getMcpHandlers(): array
+    {
+        $zines = new McpZines($this->container);
+        return [
+            'listZines' => $zines->listZines(...),
+            'readZine' => $zines->readZine(...),
+            'checkPrint' => $zines->checkPrint(...),
+            'createZine' => $zines->createZine(...),
+            'updateZine' => $zines->updateZine(...),
+            'writePage' => $zines->writePage(...),
+            'editText' => $zines->editText(...),
+            'movePage' => $zines->movePage(...),
+        ];
     }
 
     public function getPluginName(): string        { return 'HotDogPress'; }

@@ -60,15 +60,15 @@ class ZineImages extends Base
     }
 
     /**
-     * A project file of $projectId that is an accepted image, or null (missing, another project's, unreadable or
-     * not an image).
+     * A project file of $projectId that is an accepted image, or null (missing, another project's, unreadable,
+     * over the upload limit or not an image).
      *
      * @return array{mime: string, w: int, h: int, bytes: string, name: string}|null
      */
     public function read(int $projectId, int $fileId): ?array
     {
         $file = $this->projectFileModel->getById($fileId);
-        if (empty($file) || (int) $file['project_id'] !== $projectId) {
+        if (empty($file) || (int) $file['project_id'] !== $projectId || (int) $file['size'] > self::MAX_BYTES) {
             return null;
         }
         try {

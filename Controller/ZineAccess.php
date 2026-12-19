@@ -1,15 +1,10 @@
 <?php
 namespace Kanboard\Plugin\HotDogPress\Controller;
 
-use Kanboard\Core\Controller\AccessForbiddenException;
-use Kanboard\Core\Controller\PageNotFoundException;
+use Kanboard\Plugin\HotDogPress\Model\ZineAuth;
 use Kanboard\Plugin\HotDogPress\Model\ZineModel;
 
-/**
- * The one permission check for zine requests, driven by the project access map in Plugin.php. A zine or project
- * the user cannot even view is "not found" exactly like a missing id (no existence leak); a project they can view
- * but whose role is too low for the action is "forbidden".
- */
+/** Loads the zine or project a request names, after ZineAuth's check for the controller's action. */
 trait ZineAccess
 {
     /** The zine named by :zine_id, if the user may run $action on it. */
@@ -30,16 +25,11 @@ trait ZineAccess
 
     private function can(string $controller, string $action, int $projectId): bool
     {
-        return $this->helper->user->hasProjectAccess($controller, $action, $projectId);
+        return (new ZineAuth($this->container))->can($controller, $action, $projectId);
     }
 
     private function authorize(int $projectId, string $action): void
     {
-        if ($projectId === 0 || ! $this->can('ZineController', 'index', $projectId)) {
-            throw new PageNotFoundException();
-        }
-        if (! $this->can(substr(strrchr(static::class, '\\'), 1), $action, $projectId)) {
-            throw new AccessForbiddenException();
-        }
+        (new ZineAuth($this->container))->authorize(substr(strrchr(static::class, '\\'), 1), $action, $projectId);
     }
 }

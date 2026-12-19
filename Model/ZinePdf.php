@@ -2,6 +2,7 @@
 namespace Kanboard\Plugin\HotDogPress\Model;
 
 use Kanboard\Core\Base;
+use Kanboard\Model\ProjectFileModel;
 
 /**
  * A print PDF made in the browser, saved as a project file of the zine's project. Only bytes that start with a PDF
@@ -28,5 +29,18 @@ class ZinePdf extends Base
             throw new ZineRejected('unavailable', 'The PDF could not be stored, try again.');
         }
         return ['file_id' => (int) $fileId, 'name' => $name];
+    }
+
+    /**
+     * The zine's saved PDFs, newest first, found by the name ZineApiController::pdf() gives them.
+     *
+     * @return list<array{id: int, name: string, date: int}>
+     */
+    public function forZine(array $zine, int $limit): array
+    {
+        return $this->db->table(ProjectFileModel::TABLE)->columns('id', 'name', 'date')
+            ->eq('project_id', (int) $zine['project_id'])
+            ->like('name', 'hotdogpress-'.(int) $zine['id'].'-%.pdf')
+            ->desc('id')->limit($limit)->findAll();
     }
 }

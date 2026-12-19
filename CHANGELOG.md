@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-12-19
+
+- Agents can work on zines through the McpServer plugin (0.7.0 or later). `hotdogpress_zines` lists and reads zines and
+  checks one for print: text that would be cut off, missing or deleted photos, empty pages, text in the printer's
+  border, and which saved PDFs are current. `hotdogpress_edit` creates a zine, writes a page from a layout, edits one
+  text item, moves a page and changes the title, paper, margin and look.
+- Agents follow the same project roles as people. Hand-made and locked items are never removed by an agent, every
+  edit needs the zine's current revision, and deleting a zine and making its PDF stay in the browser.
+- Without McpServer nothing changes.
+
 ## 0.3.1 — 2026-12-18
 
 - Fixed: the 0.3.0 release zip left out the editor's tools (`Assets/js/app/tools/`), so the zine editor did not

@@ -60,14 +60,8 @@ class ZineApiController extends BaseController
             if (! is_string($json) || ! is_string($revision) || ! ctype_digit($revision)) {
                 throw new ZineRejected('bad_request', 'A save needs a revision and a document.');
             }
-            $zines = new ZineModel($this->container);
-            $zines->document($json);
-            $id = (int) $zine['id'];
-            $saved = $zines->save($id, (int) $revision, $json, (int) $this->userSession->getId());
-            if ($saved === null) {
-                $current = $zines->revision($id) ?? throw new ZineRejected('not_found', 'No such zine.');
-                throw new ZineRejected('conflict', 'Someone else changed this zine.', ['revision' => $current]);
-            }
+            $saved = (new ZineModel($this->container))
+                ->replace((int) $zine['id'], (int) $revision, $json, (int) $this->userSession->getId());
             $this->response->json(['ok' => true, 'revision' => $saved]);
         });
     }
