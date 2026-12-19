@@ -1,0 +1,44 @@
+{
+  "display": {
+    "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+    "widths": {
+      "The quick brown fox jumps over the lazy dog": 17.923,
+      "SPHINX OF BLACK QUARTZ, JUDGE MY VOW": 15.398,
+      "AVATAR WAVE To Ty Ye P. LT fi ffl": 12.101,
+      "0123456789 £$€% #1 & (more)": 12.3,
+      "Árbol, ñandú, über, ¿qué?": 10.271,
+      "“Quotes” — dash – it’s…": 9.419,
+      "• one bullet": 4.593,
+      "mmmmmmmmmm": 7.58,
+      "iiiiiiiiii": 2.43
+    }
+  },
+  "body": {
+    "sha256": "7fb917c89019896d0b52ee84b7cbb3304c18cb90b19a62f5e32712bd23e97669",
+    "widths": {
+      "The quick brown fox jumps over the lazy dog": 19.481,
+      "SPHINX OF BLACK QUARTZ, JUDGE MY VOW": 20.329,
+      "AVATAR WAVE To Ty Ye P. LT fi ffl": 14.433,
+      "0123456789 £$€% #1 & (more)": 14.116,
+      "Árbol, ñandú, über, ¿qué?": 11.191,
+      "“Quotes” — dash – it’s…": 10.454,
+      "• one bullet": 5.067,
+      "mmmmmmmmmm": 8.41,
+      "iiiiiiiiii": 2.78
+    }
+  },
+  "mono": {
+    "sha256": "72f793376f8e2841656bf21d77a5de010f2929bd6956a22ee848ad0c7eb978af",
+    "widths": {
+      "The quick brown fox jumps over the lazy dog": 25.8,
+      "SPHINX OF BLACK QUARTZ, JUDGE MY VOW": 21.6,
+      "AVATAR WAVE To Ty Ye P. LT fi ffl": 19.8,
+      "0123456789 £$€% #1 & (more)": 16.2,
+      "Árbol, ñandú, über, ¿qué?": 15,
+      "“Quotes” — dash – it’s…": 13.8,
+      "• one bullet": 7.2,
+      "mmmmmmmmmm": 6,
+      "iiiiiiiiii": 6
+    }
+  }
+}
