@@ -378,6 +378,9 @@ class McpZinesTest extends Base
         $slots = $this->bySlot($id, 2);
         $this->assertCount(3, $this->items($id, 2));
         $this->assertSame(['ai', 'New'], [$slots['title']->by, $slots['title']->runs[0]->text]);
+        $zero = $this->zineWith([]);
+        $this->mcp('writePage', ['zine_id' => $zero, 'revision' => 1, 'page' => 2, 'layout' => 'cover', 'title' => '0']);
+        $this->assertSame('0', $this->bySlot($zero, 2)['title']->runs[0]->text, '"0" is text, not an empty slot');
         $this->assertSame(['import', ''], [$slots['subtitle']->by, $slots['subtitle']->runs[0]->text], "the editor's empty template box");
         $this->assertSame(['import', 'placeholder'], [$slots['photo']->by, $slots['photo']->asset]);
         $this->assertEquals((object) ['placeholder' => (object) ['kind' => 'placeholder', 'name' => 'photo']], $this->document($id)->assets);

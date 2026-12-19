@@ -101,7 +101,7 @@ final class ZinePages
         foreach (array_diff_key($fills, $defs) as $slot => $_) {
             throw new \InvalidArgumentException("The $layout layout has no $slot slot. Its slots are ".implode(', ', array_keys($defs)).'.');
         }
-        $fills = array_filter(array_map(self::fill(...), $fills));
+        $fills = array_filter(array_map(self::fill(...), $fills), static fn (mixed $fill): bool => ! in_array($fill, ['', [], null], true));
 
         [$held, $homeless, $free] = [[], [], []];
         foreach ($page->items as $item) {
