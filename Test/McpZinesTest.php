@@ -356,6 +356,18 @@ class McpZinesTest extends Base
         $this->assertEquals((object) ['kind' => 'image', 'file_id' => $photo, 'w' => 40, 'h' => 30, 'name' => 'garden.png'], reset($assets));
     }
 
+    // Kills: reading a project file of any size into memory because someone named it as a photo.
+    public function testAPhotoOverTheUploadLimitIsNotLoaded(): void
+    {
+        $big = $this->photo(bytes: str_pad(self::png(), \Kanboard\Plugin\HotDogPress\Model\ZineImages::MAX_BYTES + 1, "\0"));
+        $images = new \Kanboard\Plugin\HotDogPress\Model\ZineImages($this->container);
+        $this->assertNotNull($images->read($this->project, $this->photo(bytes: str_pad(self::png(), \Kanboard\Plugin\HotDogPress\Model\ZineImages::MAX_BYTES, "\0"))));
+        $storage = $this->createMock(\Kanboard\Core\ObjectStorage\ObjectStorageInterface::class);
+        $storage->expects($this->never())->method('get');
+        $this->container['objectStorage'] = $storage;
+        $this->assertNull($images->read($this->project, $big));
+    }
+
     // Kills: earlier agent text left under the new text, a slot the agent omitted filled with old words, dead photos kept.
     public function testWriteReplacesAgentAndImportedItems(): void
     {
