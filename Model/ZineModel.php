@@ -47,8 +47,13 @@ class ZineModel extends Base
     /** The project's zines without their documents, last changed first. */
     public function getAllByProject(int $projectId): array
     {
-        return $this->db->table(self::TABLE)->columns(...self::LIST_COLUMNS)
-            ->eq('project_id', $projectId)->desc('updated_at')->desc('id')->findAll();
+        return $this->queryForProject($projectId)->desc('updated_at')->desc('id')->findAll();
+    }
+
+    /** The project's zines without their documents. */
+    public function queryForProject(int $projectId): Table
+    {
+        return $this->db->table(self::TABLE)->columns(...self::LIST_COLUMNS)->eq('project_id', $projectId);
     }
 
     /** Zines (without documents, with project_name) in the user's active projects, for the paginator. */
@@ -75,6 +80,22 @@ class ZineModel extends Base
             $values['title'] = self::title($title);
         }
         return $this->writeIf($id, $revision, $values) ? $revision + 1 : null;
+    }
+
+    /**
+     * The checked save: validates the document, then replaces the one at $revision; returns the new revision.
+     *
+     * @throws ZineRejected what document() throws, conflict (extra: revision, the current one) or not_found
+     */
+    public function replace(int $id, int $revision, string $json, int $userId): int
+    {
+        $this->document($json);
+        $saved = $this->save($id, $revision, $json, $userId);
+        if ($saved === null) {
+            $current = $this->revision($id) ?? throw new ZineRejected('not_found', 'No such zine.');
+            throw new ZineRejected('conflict', 'Someone else changed this zine.', ['revision' => $current]);
+        }
+        return $saved;
     }
 
     /** Sets the title in the column and in the Dog, as a new revision; false if a save got in between. */
