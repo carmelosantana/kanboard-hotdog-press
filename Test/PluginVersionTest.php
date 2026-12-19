@@ -12,7 +12,7 @@ class PluginVersionTest extends Base
         $json = json_decode(file_get_contents(__DIR__.'/../plugin.json'), true);
         $plugin = new Plugin($this->container);
 
-        $this->assertSame('0.3.1', $json['version']);
+        $this->assertSame('0.4.0', $json['version']);
         $this->assertSame($json['version'], $plugin->getPluginVersion());
         $this->assertSame($json['version'], Plugin::VERSION, 'the ?v= on the editor scripts');
         $this->assertSame('HotDogPress', $json['name']);
@@ -27,7 +27,7 @@ class PluginVersionTest extends Base
         $this->assertSame('https://github.com/carmelosantana/kanboard-hotdog-press', $json['homepage']);
         $this->assertSame($json['homepage'], $plugin->getPluginHomepage());
         $this->assertSame([], $json['requires']);
-        $this->assertCount(1, $json['recommends']);
+        $this->assertCount(2, $json['recommends']);
         $this->assertSame('Harbor', $json['recommends'][0]['plugin']);
         $this->assertSame('2.3.0', $json['recommends'][0]['min_version']);
         $this->assertNotEmpty($json['recommends'][0]['reason']);
