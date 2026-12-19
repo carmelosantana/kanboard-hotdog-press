@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 — Unreleased
+## 0.4.0 — 2026-12-19
 
 - Agents can work on zines through the McpServer plugin (0.7.0 or later). `hotdogpress_zines` lists and reads zines and
   checks one for print: text that would be cut off, missing or deleted photos, empty pages, text in the printer's
