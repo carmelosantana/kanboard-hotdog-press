@@ -224,7 +224,7 @@ class McpZinesTest extends Base
         $page = $out['pages'][1];
         $this->assertSame('list', $page['layout']);
         $this->assertSame(['title', 'list'], array_column($page['slots'], 'slot'));
-        $this->assertSame((int) (0.8 * PageLayouts::chars('list', 'title', 'letter', 6, 2)), $page['slots'][0]['about_chars']);
+        $this->assertSame((int) (0.75 * PageLayouts::chars('list', 'title', 'letter', 6, 2)), $page['slots'][0]['about_chars']);
         $this->assertSame(['id' => 't1', 'type' => 'text', 'slot' => 'title', 'by' => 'ai', 'text' => 'Bread day'], $page['items'][0]);
         $this->assertSame("• one\n• two", $page['items'][1]['text']);
         $this->assertTrue($page['items'][1]['locked']);

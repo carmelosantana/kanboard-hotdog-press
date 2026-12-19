@@ -44,7 +44,8 @@ there. Anything you made or locked stays, and the agent is told which items stay
 read at, so an agent cannot overwrite a change it has not seen.
 
 `check_print` works out whether text fits from the widths of the bundled fonts' characters. It counts a line as full
-slightly early, so it may warn about text that just fits. Photos come from the project's files: upload one there first
+slightly early, so it may warn about text that just fits. The answer holds for the page view, the print and the social
+images; the small booklet, sheet and page-strip previews can wrap a line differently. Photos come from the project's files: upload one there first
 and pass its file id.
 
 Some things stay with people: the PDF is made in the editor, and only a manager can delete a zine, in the browser.

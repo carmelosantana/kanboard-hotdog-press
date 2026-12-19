@@ -41,7 +41,7 @@
                 "layout": {"type": "string", "enum": ["cover", "back-cover", "headline-body", "photo-full", "photo-caption", "list", "quote", "two-up"], "description": "Sets which slots the page has; each slot argument names its layouts."},
                 "title": {"type": "string", "maxLength": 2000, "description": "Slot of cover, headline-body, photo-caption, list, two-up. About 20 to 35 characters fit."},
                 "subtitle": {"type": "string", "maxLength": 2000, "description": "Slot of cover. About 45 characters."},
-                "body": {"type": "string", "maxLength": 2000, "description": "Slot of back-cover, headline-body (about 450 characters), photo-caption (220), two-up (330)."},
+                "body": {"type": "string", "maxLength": 2000, "description": "Slot of back-cover, headline-body (about 430 characters), photo-caption (210), two-up (330)."},
                 "caption": {"type": "string", "maxLength": 2000, "description": "Slot of photo-full."},
                 "note": {"type": "string", "maxLength": 2000, "description": "Slot of back-cover."},
                 "quote": {"type": "string", "maxLength": 2000, "description": "Slot of quote."},

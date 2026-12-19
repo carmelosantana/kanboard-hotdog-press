@@ -15,8 +15,11 @@ final class PageLayouts
     public const LOOKS = ['kraft', 'copy-shop', 'night'];
     private const SAFE_MM = 3;
     private const LINE_HEIGHT = 1.2;
-    /** The browser rounds character widths, differently at each zoom; a line this much too wide counts as too wide. */
-    private const WIDTH_SLACK = 1.02;
+    /**
+     * A browser may round each character to whole pixels, which makes a line up to 3% wider in print and 6% on a phone's
+     * page view (525 px high; measured in headless Chromium on Linux). Text must fit with that much to spare.
+     */
+    private const WIDTH_SLACK = 1.06;
     /** Landscape sheets in mm. */
     private const PAPERS = ['a4' => [297, 210], 'letter' => [279.4, 215.9]];
     /** Page 1..8 → [column, row]; the top row (0) prints upside down. */

@@ -12,8 +12,8 @@ final class ZinePages
     public const MAX_LISTED = 100;
     private const MAX_TEXT_BYTES = 65536;
     private const MAX_LIST_ITEMS = 20;
-    /** Real prose loses about a fifth of a slot's character budget to line ends. */
-    private const PROSE_SHARE = 0.8;
+    /** Real prose fills about three quarters of a slot's character budget; the rest goes to line ends. */
+    private const PROSE_SHARE = 0.75;
     /** edit.js PLACEHOLDER_ASSET: what an empty photo slot points at. */
     private const PLACEHOLDER_ASSET = 'placeholder';
 
